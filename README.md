@@ -5,17 +5,24 @@ A production-grade distributed deep learning training framework demonstrating ex
 The problem: Training GPT-scale models takes weeks on 1 GPU, and models like 
 GPT-3 (175B params) don't even fit in memory.
 
-What I built: A production-grade framework that:
-✅ Trains models 8x faster across multiple GPUs (93% scaling efficiency)
-✅ Enables training models 8x larger via memory optimization (ZeRO)
-✅ Implements Ring-AllReduce for bandwidth-optimal communication
-✅ Includes fault tolerance, monitoring dashboard, multiple backends
+
+## Benchmarks (Experimental)
+
+All benchmarks were run on a local multi-GPU setup.
+Results are indicative and intended for research and educational purposes.
+
+- Model: Transformer (X layers, Y parameters)
+- GPUs: 2–4 GPUs
+- Backend: NCCL
+- Observed scaling efficiency: ~90% for selected workloads
 
 Technical highlights:
 - Data/Pipeline/Tensor parallelism strategies
-- ZeRO optimizer (8x memory reduction)
+- ZeRO optimizer (4x memory reduction)
 - Mixed precision training (2x speedup)
 - NCCL, Gloo, and custom communication backends
+
+
 ## 🚀 Features
 
 ### Core Capabilities
